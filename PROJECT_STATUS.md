@@ -18,7 +18,7 @@
 ## 已完成
 - 備份與獨立開發分支。
 - app/tools/exchange/page.tsx 海外刷卡現金比較器（手動匯率、手續費、回饋及上限；非即時匯率）。
-- app/result/page.tsx 新版 Klook 導購改 KKday，CID 23850；實際追蹤待驗證。
+- app/result/page.tsx 新版 Klook 導購改 KKday，CID 23850；實際訂單歸因待驗證。
 - next.config.ts 靜態 export；wrangler.jsonc 指向 out，設定 HTML 路由與 404。
 - 測試版停用 GA、設定 noindex；正式版需另行恢復合適設定。
 - 初始 Cloudflare 路由設定提交：8245fb26d968869d4715cf5f0aaf37d8b8b1dcce。
@@ -39,10 +39,24 @@
 - 公開 Worker 新版以 Chrome 320／390／1440 CSS px 重跑回歸，三組均通過。驗證首頁 `noindex`、結果頁直接開啟與重新整理、自訂費用與分享連結還原、Web Share API 參數（模擬）與剪貼簿、比較器輸入邊界、404、橫向溢出及頁面執行錯誤。
 - 已查閱 [Cloudflare 自助服務條款](https://www.cloudflare.com/terms/) 的免費服務與資料限制。比較器輸入匯率、手續費與回饋條件，不收集卡號或付款資料，導購前往 KKday。
 
+## 第二階段：旅遊工具與 KKday
+
+- 2026-12-03 已登入 KKpartners，在「帳戶資料 → 網站資訊」確認 `www.travel-shock.win` 對應 CID `23850`，狀態 `Approved`，平台欄為 Instagram、Threads。正式網域以及 workers.dev 是否可依現有平台登記投放導購，仍需向 KKpartners 核對；目前未修改任何後台登記。
+- 「推廣工具 → 專屬連結」成功產出 [東京地鐵券官方分潤網址](https://www.kkday.com/zh-tw/product/5989-24-48-72-hr-tokyo-subway-ticket-japan?cid=23850)。此結果證實 CID 可產生連結；實際訂單歸因待驗證，本階段未建立交易。後台報告可按 CID 與期間查看點擊數、商品轉換率、訂單及結帳。依 [KKday 合作協議](https://kkpartners.kkday.com/term/agreements)，聯盟連結追蹤期為 30 天，其他聯盟連結可能覆蓋歸因。
+- 首頁改為交通票券、行程預算、海外支付分類。國旅工具移至 `/tools/trip-budget`；原有 `/result` 分享參數及 `/tools/exchange` 保留。新增 `/privacy`，各頁有獨立標題、摘要、canonical 及可讀取的導覽，測試站維持 `noindex, nofollow`。
+- 新增 `/tools/tokyo-subway`。以第一趟適用乘車啟用單張券，計算超出效期的單次車資及全部單次車資。依 2026-12-03 查核的 [東京 Metro 官方票價](https://www.tokyometro.jp/en/ticket/travel/index.html) 與 [聯合調價公告](https://www.tokyometro.jp/news/images_h/metroNews260130_g05.pdf)，2026-03-14 起成人 ¥1,000／¥1,500／¥2,000，兒童 ¥500／¥750／¥1,000。只計 Metro 與都營地下鐵範圍。混合行程請輸入適用區間的實際車資；折扣轉乘填實付票價。
+- 本機 `npm run build`、`npm run lint`、`git diff --check` 通過；票價運算驗證 24／48／72 小時分界、亂序輸入及兒童票。Chrome 320／390／1440 CSS px 通過導覽、地鐵券回本與同價、排除不適用交通、空白與無效輸入、成人／兒童切換、舊工具、隱私政策、重整、404、橫向溢出和 noindex 驗證。Cloudflare 公開回歸待此提交部署後補記。
+
+### 免費導購點擊追蹤規劃
+
+1. 使用同一個已核准 CID，從 KKpartners 官方產生器以 UD1 指定固定工具代碼（例如 `TokyoSubway`、`TripBudget`），以 UD2 指定固定版位（例如 `Purchase`、`Destination`）。標籤採英文或數字，僅描述頁面與版位。實作時照錄後台產出的完整網址，勿在標籤加入行程、費用、帳戶或裝置資料。
+2. 待確認網站平台資格後，用後台「點擊數」按 CID 和日期驗證 UD1／UD2 是否可篩選或匯出；對照訂單與結帳報表，區分點擊、已歸因訂單及入帳佣金。避免測試下單；若後台沒有標籤粒度，再評估 Cloudflare 免費額度內的第一方彙總點擊事件。若採用第一方事件，只記工具、版位與日期，並在啟用前更新隱私政策。
+3. 測試版使用已驗證的原始官方連結，未對瀏覽器啟用額外點擊收集或新增服務。正式上線前補齊營運者隱私聯絡管道與保留政策。
+
 ## 下一步（依序）
 
-1. 以 KKpartners 官方連結產生器輸出的範例，比對現有連結格式及使用站點，透過後台檢查歸因，避免建立測試交易。補齊正式隱私政策及對外營運揭露。
-2. 預覽驗收後先發展與現有工具相鄰的高意圖內容，例如海外支付費用比較。再用免費資源評估 eSIM 比較工具與聯盟方案，先確認資料可靠性與歸因方式。
+1. 核對 KKpartners 所列平台是否涵蓋正式網站及預覽網域，按上列計畫確認報表標籤粒度及實際歸因。
+2. 免費評估 eSIM 比較工具與聯盟方案，先確認資料可靠性與歸因方式。
 3. 正式發布前驗收實機分享、聯盟歸因、隱私及合作條款，檢查正確的 canonical、網站地圖及索引設定，取得業主核准後再排正式發布。
 
 ## 權限界線

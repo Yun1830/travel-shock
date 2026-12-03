@@ -34,7 +34,7 @@ export default function ExchangePage() {
 
   return (
     <main className="mx-auto max-w-2xl space-y-5 px-4 py-6 sm:px-6 sm:py-10">
-      <Link href="/" className="inline-flex min-h-11 items-center text-sky-300">← 回國旅預算計算機</Link>
+      <Link href="/" className="inline-flex min-h-11 items-center text-sky-300">旅遊工具首頁</Link>
       <h1 className="text-3xl font-bold">海外刷卡與現金比較器</h1>
       <p className="text-slate-300">輸入匯率與信用卡條件，比較同一筆海外消費的台幣成本。</p>
       <section aria-label="匯率與信用卡條件" className="space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-5">

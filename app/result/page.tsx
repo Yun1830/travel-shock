@@ -220,6 +220,7 @@ function ResultContent() {
         </button>
         <Link href="/tools/exchange" className="inline-flex min-h-11 items-center px-2 text-sky-300">比較海外刷卡與現金</Link>
         <p aria-live="polite" className="w-full text-sm text-slate-300">{shareStatus}</p>
+        <p className="w-full text-sm text-slate-300">分享連結包含行程日期、人數與自訂費用。</p>
       </div>
 
       <section className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-6">
@@ -244,8 +245,8 @@ export default function ResultPage() {
   return (
     <main className="flex min-h-screen flex-col items-center bg-slate-950 p-4 text-white sm:p-6">
       <div className="mb-4 w-full max-w-4xl">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-slate-300 hover:text-white">
-          <ArrowLeft size={20} aria-hidden="true" /> 回首頁重新規劃
+        <Link href="/tools/trip-budget" className="inline-flex min-h-11 items-center gap-2 text-slate-300 hover:text-white">
+          <ArrowLeft size={20} aria-hidden="true" /> 回國旅工具重新規劃
         </Link>
       </div>
       <Suspense fallback={<p>正在計算參考預算…</p>}>
