@@ -94,11 +94,17 @@
 - 正式候選及預覽建置、lint、差異檢查和 SEO 產物驗證通過。正式產物查核營運聯絡 `3ydigitalstudio@gmail.com`、兩個分潤區塊停用、未載入 GA。隱私頁列明 Johnny.Y／3Y Digital Studio 和隱私聯絡方式；正式生效日、資料保留及實際收件需業主確認。
 - [正式上線檢查清單](RELEASE_CHECKLIST.md) 已加入 Cloudflare DNS／Worker 切換與回復步驟、免費工具現場驗收、Search Console、GA4 及業主操作清單。正式 DNS 快照、正式 Worker、對外部署及 Search Console 仍待授權，無付費變更。
 
+## 跨裝置交接（2026-12-04）
+
+- GitHub 的開發分支是程式碼與非機密交接唯一主要來源。請從 [AGENTS.md](AGENTS.md) 開始；[SETUP.md](SETUP.md) 提供 Windows 安裝、GitHub 驗證與保留未提交工作的同步流程，[TASKS.md](TASKS.md) 和 [DECISIONS.md](DECISIONS.md) 分別記待辦與決策，[BUSINESS_PLAN.md](BUSINESS_PLAN.md) 記錄 Drive 與營運規劃。
+- 本次只更新文件，保留 RELEASE_CHECKLIST 和 BLOGGER_PLAN。基準為第五階段 `903aeff`；正式免費工具候選的既有測試證據保留。新筆電安裝與 Drive 建資料夾／搬檔尚未執行。
+- 正式發佈仍須業主確認隱私生效日、保留與刪除方式、營運信箱受理及 Cloudflare 權限與切換窗口。Blogger 改版、KKday、GA4 與 Takeout 可留待首發後。
+
 ## 下一步（依序）
 
-1. 核對 KKpartners 所列平台是否涵蓋正式網站及預覽網域，按上列計畫確認報表標籤粒度及實際歸因。
-2. 取得 Blogger 版面核准並執行套用前後驗收；確認隱私政策與專用信箱的正式受理設定，完成 iOS／Android 實機驗收及回復演練準備。
-3. 取得業主正式發布核准後，按檢查清單逐項操作和驗收。
+1. 業主確認隱私政策、營運信箱和正式切換權限／時段；正式發布按 RELEASE_CHECKLIST 執行。
+2. 按 SETUP 在另一台筆電驗證接手，建立受限營運 Drive 資料夾。
+3. 首發後依 TASKS 安排 KKday 資格、GA4、Blogger 主題及 Takeout。
 
 ## 權限界線
 可在開發分支開發、測試、提交。不得修改 main、刪除備份、切換 DNS/正式網域、停用 Vercel、公開正式商業版本、購買或升級服務，除非業主明確批准。不得提交密鑰。若與 ChatGPT 交替工作，每次先拉取最新分支並更新本文件。
