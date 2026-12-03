@@ -2,6 +2,26 @@
 
 狀態：準備中。正式發布須由業主核准。適用目標網域為 `https://www.travel-shock.win`。
 
+## 第五階段：免費工具首發與切換手順（2026-12-04）
+
+- 免費工具正式候選已驗證。以 `TRAVEL_SHOCK_SEO=production` 建置，驗證 `out-production/` 的 canonical、robots、sitemap、404、營運信箱及無 KKday 分潤導購／GA。以未設定變數的預覽建置驗證 `out/` 的 noindex。首發不依賴 Blogger 改版、KKday 資格或 GA4。
+- 正式網域目前可開啟舊版計算機。上線前由有權限的操作者在 Cloudflare 以唯讀方式記錄 `www` 與 apex 的 DNS 類型、值、代理狀態及 TTL，並保存舊服務目標、憑證、路由、版本與復原操作人。不要把機密值提交 GitHub。確認隱私政策生效日、保留／刪除安排及 `3ydigitalstudio@gmail.com` 可收信並有人受理，取得業主切換核准。
+- 核准後才準備與預覽 Worker 分開的正式 Worker，部署已核對 SHA 的 `out-production/`，不把正式可索引產物掛在公開測試主機。用現有權限或由業主登入 Cloudflare。正式切換時，只將 `www.travel-shock.win` 綁到正式 Worker，先核對既有 CNAME 衝突、Cloudflare 接管的 DNS 記錄及 HTTPS 憑證；沒有核准的 apex 變更不列入。保留 Vercel 與原始備份。[Cloudflare Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+- 切換後立即從外部驗證 HTTPS、首頁、三個工具、隱私、帶參數的 /result、404、資產、canonical、robots、sitemap，以及預覽 noindex。桌面與手機實際開啟並確認聯絡信箱、試算與導覽。遇到 TLS／路由異常、關鍵頁失效、索引規則方向錯誤或分潤意外出現，即停止上線。若只是程式更新，正式 Worker 回復至先前版本；首次換服務則解除新綁定並依快照還原舊 DNS 記錄及代理狀態，查驗 HTTPS 與舊計算機恢復，再記錄事件。不提交 sitemap 直到新站穩定。[Cloudflare Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+
+### Search Console 與 GA4
+
+1. 業主以營運 Google 帳戶確認是否已有 `travel-shock.win` Domain property；若沒有，新增資源。帳戶驗證與新增 Google 指定 DNS TXT 由業主操作或另行授權。正式切換且 HTTPS、robots、canonical、sitemap 驗收通過後，提交 `https://www.travel-shock.win/sitemap.xml`，以網址檢查核對首頁及三個工具。Search Console 可單獨進行，不需 GA4。[Search Console 驗證](https://support.google.com/webmasters/answer/9008080)
+2. GA4 先盤點既有屬性。獲核准後由營運帳戶準備獨立 Travel Shock 網頁串流，只認正式 HTTPS 主機。啟用前核准分析用途、資料保留期、資料分享、同意選擇及隱私政策更新。
+3. 先關閉自動頁面瀏覽及可能送出完整 URL 的加強型評估。不要量測帶行程與預算的結果 URL，也不要把完整 referrer、電子郵件或使用者輸入送出。若日後啟用少量事件，只送核准的頁面路徑或工具代碼；另配置 Data Redaction 作防護並以 DebugView 和網路請求核查。待業主明確批准才部署標籤。[GA4 Data Redaction](https://support.google.com/analytics/answer/13544947)
+
+### 要由業主操作或核准
+
+- 必要：確認公開隱私政策的生效與保留／刪除安排、驗證營運信箱收件，核准 Cloudflare 切換範圍和時段。需 Cloudflare 帳戶身分、DNS／Workers 權限或委派；有驗證提示由業主完成。
+- 可在首發後辦理：授權 Google Search Console 的 TXT 驗證與 Sitemap 提交；另核准 GA4 隱私及同意流程後再啟用。
+- 可在首發後辦理：取得 KKpartners 對 `www.travel-shock.win` 的書面／後台資格確認並驗證 UD1／UD2。CID 23850 的 Approved 記錄目前顯示 Instagram／Threads，無法證明網站投放。正式建置停用分潤區塊，不影響免費工具；未通知 KKday 或啟用新追蹤。
+- Blogger 保留原版，兩篇公開文章永久連結仍在，改版和 Google Takeout 都不列入免費工具切換條件。任何付費需另行核准。
+
 ## 建置與搜尋驗收
 
 - [ ] 保存預覽及正式服務目前的部署版本 ID、Git SHA、可還原的建置產物、DNS／Worker 路由與 TLS 設定。記錄核准人與預定時段。

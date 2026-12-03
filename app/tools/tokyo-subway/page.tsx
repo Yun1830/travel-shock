@@ -48,14 +48,14 @@ export default function TokyoSubwayPage() {
         </div>
       </section>
       <Calculator />
-      <section aria-labelledby="purchase" className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-6">
+      {process.env.NEXT_PUBLIC_TRAVEL_SHOCK_PREVIEW === "1" && <section aria-labelledby="purchase" className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-6">
         <h2 id="purchase" className="text-xl font-bold">查看東京地鐵券</h2>
         <p className="text-slate-300">計算使用營運商公布的日圓票價。KKday 的結帳價格、兌換方式和使用期限以其商品頁為準。</p>
         <p className="text-sm text-slate-300">聯盟行銷揭露。透過下方連結完成符合條件的訂購，Travel Shock 可能獲得分潤。</p>
         <a href={affiliateTicket} target="_blank" rel="sponsored noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-sky-300 px-4 font-semibold text-slate-950">
           在 KKday 查看東京地鐵券
         </a>
-      </section>
+      </section>}
     </main>
   );
 }

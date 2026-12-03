@@ -223,7 +223,7 @@ function ResultContent() {
         <p className="w-full text-sm text-slate-300">分享連結包含行程日期、人數與自訂費用。</p>
       </div>
 
-      <section className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-6">
+      {process.env.NEXT_PUBLIC_TRAVEL_SHOCK_PREVIEW === "1" && <section className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-6">
         <h2 className="text-xl font-bold">查看景點與行程</h2>
         <p className="text-sm text-slate-400">以下為 KKday 聯盟連結。透過連結完成符合條件的預訂，Travel Shock 可能獲得分潤。</p>
         <div className="flex flex-wrap gap-3">
@@ -236,7 +236,7 @@ function ResultContent() {
             </a>
           ))}
         </div>
-      </section>
+      </section>}
     </div>
   );
 }
