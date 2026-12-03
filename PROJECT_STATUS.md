@@ -1,5 +1,5 @@
 # Travel Shock — Codex 交接
-更新：2026-12-03
+更新：2026-12-04
 
 ## 商業目標
 3Y Digital Studio 旗下旅遊工具品牌，長期目標每月半被動收入 NT$30,000（非保證）。新增營運預算每月 NT$1,000；任何付費須先取得業主同意。優先免費實用工具、SEO、KKday 分潤，後續評估 eSIM、廣告及數位商品。
@@ -70,6 +70,12 @@
 - KKday 已從登入後台核對 CID 23850 點擊報表提供 CID、期間與合計，未見 UD1／UD2 篩選或可驗證的標籤資料。平台仍需 KKpartners 核准正式網站／Blogger／測試網域的適用資格；沒有啟用 UD1／UD2 及新增分析服務。
 - 第三階段本機 SEO 與上線檢查設定納入本階段預覽提交。正式候選產物保留於本機，`main` 與正式網域不在這次預覽部署範圍。
 - 本機預覽及正式候選建置、SEO 產物驗證與 lint 均通過。功能提交 [`4aceb88`](https://github.com/Yun1830/travel-shock/commit/4aceb8810de6e027b55e9593df0aa618e2f21f29) 的 Workers Builds 成功。Chrome 320／390／1440 CSS px 於本機及 [Cloudflare 預覽](https://travel-shock-preview.johnny24342466.workers.dev) 通過品牌、專用信箱、Blogger 推薦網址、隱私頁、舊工具、404、noindex 與窄版排版回歸。正式候選未發布。
+
+## Blogger 版面審核與備份查核（2026-12-04）
+
+- 原始 Contempo Light 主題備份已保存於 Git 外，XML 可解析。Google Takeout 內容匯出已建立，已通過帳戶驗證並到達 Google 的 ZIP 下載網址，但瀏覽器以 `ERR_BLOCKED_BY_CLIENT` 阻擋下載。本機尚未取得 ZIP，文章、草稿、頁面及留言的完整性尚待驗證。
+- 已以原始 Contempo Light 製作本機候選 Blogger 佈景，新增手機優先品牌首頁、五大分類導覽與只出現在首頁的 Travel Shock 測試工具入口。候選 XML 可解析，保留原有 23 個區段及小工具 ID（含文章區）。本機獨立預覽在 Chromium 320／390／1440px 查核五類入口、兩篇公開文章、工具入口與橫向溢出，均通過。Blogger 的佈景實際渲染與標籤頁仍待測。
+- 正式套用前，先取得並驗證原 Takeout ZIP，核對目標網誌及後台盤點的 2 篇公開文章、11 篇草稿，再核對頁面與留言。取得業主核准後，於隔離的 Blogger 測試環境驗證主題、標籤、首頁、原永久連結、搜尋、留言與手機，確認小工具可回復。安排正式套用時逐步補分類標籤，空分類待有公開文章才對外宣告，工具入口待正式站核准再換正式網址。里長紀錄不放商業導購。候選佈景和原始備份留在本機，正式 Blogger 版面與草稿均未更動。
 
 ## 下一步（依序）
 
