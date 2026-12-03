@@ -31,7 +31,7 @@
 - Windows 本機的 Turbopack 子程序無法建立 loopback 連線。標準建置指令改用 Webpack，並改用系統字型以移除建置時對 Google Fonts 的依賴。測試站維持 `noindex, nofollow`；新比較器有獨立頁名與摘要。
 - 國旅預算以晚數 + 1 算天數，保留舊網址 `days` 的晚數語意。支援當日來回、兩邊分開設房數及兒童加床，逐晚套用週五至週日住宿倍率，往返交通、當地交通與餐飲採相同口徑。預設兩人一房、兒童機票八折、餐飲與當地交通兩邊相同；各費用可以修改並隨網址分享。結果不再自動呼叫外部匯率服務，頁面連到手動匯率工具。
 - 首頁與結果頁已加入刷卡比較器入口。提高手機表單控制高度、改善窄螢幕排版，並攔截刷卡計算中的出界數值。新版靜態產物在 320／390／1440 CSS px 通過 Chrome 回歸，涵蓋房數、兒童加床、跨平日與週末、舊網址、非正常參數、0 晚、費用改成 0、剪貼簿分享、導覽、回饋上限 0／空白、換幣、無效回饋率及數值溢出。原生分享面板仍待實機驗證。
-- 結果頁加入導購揭露，頁尾說明網址包含的行程資料並連到 KKday 隱私政策。用 [KKday 聯盟公開條款](https://kkpartners.kkday.com/term/agreements) 確認 CID 是專屬追蹤參數；瀏覽器測試確認兩個連結都帶 CID 23850。官方後台產生的網址、站點登記及歸因仍待帳號持有人提供證據，未建立交易。
+- 結果頁加入導購揭露，頁尾說明網址包含的行程資料並連到 KKday 隱私政策。用 [KKday 聯盟公開條款](https://kkpartners.kkday.com/term/agreements) 確認 CID 是專屬追蹤參數；瀏覽器測試確認兩個連結都帶 CID 23850。當時尚未查核官方後台，第二階段補上查核結果。
 
 ## Cloudflare 新版驗收
 
@@ -45,7 +45,7 @@
 - 「推廣工具 → 專屬連結」成功產出 [東京地鐵券官方分潤網址](https://www.kkday.com/zh-tw/product/5989-24-48-72-hr-tokyo-subway-ticket-japan?cid=23850)。此結果證實 CID 可產生連結；實際訂單歸因待驗證，本階段未建立交易。後台報告可按 CID 與期間查看點擊數、商品轉換率、訂單及結帳。依 [KKday 合作協議](https://kkpartners.kkday.com/term/agreements)，聯盟連結追蹤期為 30 天，其他聯盟連結可能覆蓋歸因。
 - 首頁改為交通票券、行程預算、海外支付分類。國旅工具移至 `/tools/trip-budget`；原有 `/result` 分享參數及 `/tools/exchange` 保留。新增 `/privacy`，各頁有獨立標題、摘要、canonical 及可讀取的導覽，測試站維持 `noindex, nofollow`。
 - 新增 `/tools/tokyo-subway`。以第一趟適用乘車啟用單張券，計算超出效期的單次車資及全部單次車資。依 2026-12-03 查核的 [東京 Metro 官方票價](https://www.tokyometro.jp/en/ticket/travel/index.html) 與 [聯合調價公告](https://www.tokyometro.jp/news/images_h/metroNews260130_g05.pdf)，2026-03-14 起成人 ¥1,000／¥1,500／¥2,000，兒童 ¥500／¥750／¥1,000。只計 Metro 與都營地下鐵範圍。混合行程請輸入適用區間的實際車資；折扣轉乘填實付票價。
-- 本機 `npm run build`、`npm run lint`、`git diff --check` 通過；票價運算驗證 24／48／72 小時分界、亂序輸入及兒童票。Chrome 320／390／1440 CSS px 通過導覽、地鐵券回本與同價、排除不適用交通、空白與無效輸入、成人／兒童切換、舊工具、隱私政策、重整、404、橫向溢出和 noindex 驗證。Cloudflare 公開回歸待此提交部署後補記。
+- 本機 `npm run build`、`npm run lint`、`git diff --check` 通過；票價運算驗證 24／48／72 小時分界、亂序輸入及兒童票。Chrome 320／390／1440 CSS px 通過導覽、地鐵券回本與同價、排除不適用交通、空白與無效輸入、成人／兒童切換、舊工具、隱私政策、重整、404、橫向溢出和 noindex 驗證。功能提交 [`c7d0c3e`](https://github.com/Yun1830/travel-shock/commit/c7d0c3e45d8b275b0577abc8ad5cf9eb08c75566) 的 Workers Builds 成功，並在[公開預覽](https://travel-shock-preview.johnny24342466.workers.dev/tools/tokyo-subway)對 320／390／1440 CSS px 重跑同一組瀏覽器測試，全部通過。瀏覽器驗證官方導購網址及揭露，未點擊導購或建立訂單。
 
 ### 免費導購點擊追蹤規劃
 
