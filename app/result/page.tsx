@@ -7,8 +7,7 @@ import { Suspense, useState, useEffect } from 'react';
 
 // --- 設定你的分潤 ID ---
 const AFFILIATE_CONFIG = {
-  KKDAY_MSCID: '23850', 
-  KLOOK_AID: '111184',    
+  KKDAY_MSCID: '23850' ,    
 };
 
 // --- 出發地機票價格對照表 ---
@@ -109,7 +108,7 @@ function ExchangeRateBadge({ currency }: { currency: string }) {
 
   return (
     <div className="absolute top-4 right-4 bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2 py-1 rounded border border-emerald-500/30 flex items-center gap-1 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.3)]">
-      <TrendingDown size={12} /> 即時匯率: {displayText}
+      <TrendingDown size={12} /> 參考匯率: {displayText}
     </div>
   );
 }
@@ -161,7 +160,6 @@ function ResultContent() {
   const checkInDate = formatDate(startDate);
 
   const getKKdayLink = (keyword: string) => `https://www.kkday.com/zh-tw/product/productlist?keyword=${encodeURIComponent(keyword)}&cid=${AFFILIATE_CONFIG.KKDAY_MSCID}`;
-  const getKlookSearchLink = (keyword: string) => `https://www.klook.com/zh-TW/search/?query=${encodeURIComponent(keyword)}&aid=${AFFILIATE_CONFIG.KLOOK_AID}`;
 
   // 4. 動態文案
   const getVerdictMessage = () => {
@@ -235,9 +233,9 @@ function ResultContent() {
         <div className="flex flex-col items-center gap-3 w-full">
            <span className="text-blue-400 font-bold text-sm tracking-wider uppercase">🏆 CP值最高方案</span>
            <a 
-             href={getKlookSearchLink(data.abroadSearch)} 
+             href={getKKdayLink(data.abroadSearch)} 
              target="_blank" 
-             rel="noopener noreferrer" 
+             rel="sponsored noopener noreferrer" 
              className="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 group"
            >
              <Plane className="group-hover:translate-x-1 transition-transform" /> 
@@ -251,7 +249,7 @@ function ResultContent() {
            <a 
              href={getKKdayLink(data.domesticSearch)} 
              target="_blank" 
-             rel="noopener noreferrer" 
+             rel="sponsored noopener noreferrer" 
              className="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-4 px-6 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-2 group"
            >
              <Home className="group-hover:-translate-y-1 transition-transform" /> 搜 {data.name} 行程
@@ -283,7 +281,7 @@ export default function ResultPage() {
           <ArrowLeft size={20} className="mr-2" /> 重新計算
         </Link>
       </div>
-      <Suspense fallback={<div className="text-white text-xl">正在調閱全台飯店房價...</div>}>
+      <Suspense fallback={<div className="text-white text-xl">正在計算參考預算...</div>}>
         <ResultContent />
       </Suspense>
     </main>
