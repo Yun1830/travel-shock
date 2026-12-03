@@ -51,7 +51,7 @@
 ## Blogger 改版
 
 - [x] 已驗證 Contempo Light 原始主題 XML，備份檔留在 Git 儲存庫外。
-- [ ] 一次性 Google Takeout 內容匯出已啟動；下載後核對完整性，並保存既有小工具配置。
+- [ ] 一次性 Google Takeout 內容匯出已可下載，待 Google 帳戶重新驗證；取得 ZIP 後核對完整性，並保存既有小工具配置。
 - [ ] 依 [Blogger 改版與內容計畫](BLOGGER_PLAN.md) 檢查新版，確認兩篇公開文章的原始永久連結仍有效、五類導覽和 Travel Shock 入口可用、里長紀錄無商業導購或廣告，再取得業主核准套用。
 
 ## 回復方案

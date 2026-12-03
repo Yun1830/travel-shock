@@ -4,7 +4,7 @@
 
 - 「跨界旅人3Y的生活實驗室」仍使用原 Blogspot 位址與 Contempo Light。公開首頁的 title、HTTPS canonical 與 viewport 存在，未見 meta description。首頁可見兩篇公開內容，分類以側欄標籤呈現。Blogger 設定允許搜尋引擎檢索，自訂 robots.txt 關閉。
 - 後台文章及內建統計已查核。Blogger 瀏覽量提供作為方向參考，包含可能的自有瀏覽，與搜尋點擊或 GA4 工作階段不同；沒有使用未驗證的搜尋量。GA4 與 Search Console 歷史資料未查得。
-- 下載原始 Contempo Light 主題 XML，驗證可解析並比對 SHA-256。原始下載及工作區備份保留於 Git 儲存庫外。已在 Google Takeout 啟動一次性 Blogger 內容匯出。收到 ZIP 後先核對目標網誌、文章、頁面及留言，並保留原始檔，再進行改版。[Blogger 官方備份說明](https://support.google.com/blogger/answer/41387?hl=zh-Hant)
+- 下載原始 Contempo Light 主題 XML，驗證可解析並比對 SHA-256。原始下載及工作區備份保留於 Git 儲存庫外。一次性 Google Takeout 已顯示可下載；Google 要求重新驗證帳戶，ZIP 尚未下載。取得後先核對目標網誌、文章、頁面及留言，再進行改版。[Blogger 官方備份說明](https://support.google.com/blogger/answer/41387?hl=zh-Hant)
 
 ## 版面與分類提案
 

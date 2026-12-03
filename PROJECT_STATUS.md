@@ -65,11 +65,11 @@
 ## 第四階段：品牌整合與正式營運準備（2026-12-03）
 
 - 業主確認母品牌 3Y Digital Studio、營運署名 Johnny.Y、專用營運信箱 `3ydigitalstudio@gmail.com`。Travel Shock 新增品牌介紹、聯絡與隱私說明、Blogger 入口及兩篇公開文章推薦。品牌名稱不表示公司登記；正式政策的資料保留與生效日待確認。
-- 已登入 Blogger 查核文章、標籤、公開 SEO、版面及內建流量。Contempo Light 原始佈景的 XML 已下載並驗證，備份留於 Git 儲存庫外。文章／頁面／留言的 Google Takeout 匯出已啟動，待取得檔案並核對完整性。Blogger 公開版面、文章和永久連結維持現況。
+- 已登入 Blogger 查核文章、標籤、公開 SEO、版面及內建流量。Contempo Light 原始佈景的 XML 已下載並驗證，備份留於 Git 儲存庫外。文章／頁面／留言的 Google Takeout 匯出已可下載，但需要帳戶重新驗證，待取得 ZIP 後核對完整性。Blogger 公開版面、文章和永久連結維持現況。
 - [Blogger 改版與內容計畫](BLOGGER_PLAN.md) 記錄五大分類、手機與導覽、公共里長紀錄分離、兩站雙向導流、既文更新及十篇未發布選題，並附 Search Console、GA4、AdSense 的分階段規劃。
 - KKday 已從登入後台核對 CID 23850 點擊報表提供 CID、期間與合計，未見 UD1／UD2 篩選或可驗證的標籤資料。平台仍需 KKpartners 核准正式網站／Blogger／測試網域的適用資格；沒有啟用 UD1／UD2 及新增分析服務。
 - 第三階段本機 SEO 與上線檢查設定納入本階段預覽提交。正式候選產物保留於本機，`main` 與正式網域不在這次預覽部署範圍。
-- 本機預覽及正式候選建置、SEO 產物驗證與 lint 均通過。預覽首頁與隱私頁核對品牌、營運署名、專用信箱和公開推薦連結。Chrome 320／390／1440 CSS px 通過現有工具與隱私頁回歸。Cloudflare 驗收待部署後補記。
+- 本機預覽及正式候選建置、SEO 產物驗證與 lint 均通過。功能提交 [`4aceb88`](https://github.com/Yun1830/travel-shock/commit/4aceb8810de6e027b55e9593df0aa618e2f21f29) 的 Workers Builds 成功。Chrome 320／390／1440 CSS px 於本機及 [Cloudflare 預覽](https://travel-shock-preview.johnny24342466.workers.dev) 通過品牌、專用信箱、Blogger 推薦網址、隱私頁、舊工具、404、noindex 與窄版排版回歸。正式候選未發布。
 
 ## 下一步（依序）
 
