@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonical } from "../../site-seo";
 import Link from "next/link";
 import Calculator from "./calculator";
 import { PASS_PRICES, VERIFIED_ON } from "./fares";
@@ -10,7 +11,7 @@ const affiliateTicket = "https://www.kkday.com/zh-tw/product/5989-24-48-72-hr-to
 export const metadata: Metadata = {
   title: "東京地鐵券回本計算器｜24、48、72 小時",
   description: "按實際搭乘時間與單程車資比較 Tokyo Subway Ticket 和單次購票。適用東京 Metro 與都營地下鐵。",
-  alternates: { canonical: "/tools/tokyo-subway" },
+  alternates: canonical("/tools/tokyo-subway"),
 };
 
 export default function TokyoSubwayPage() {

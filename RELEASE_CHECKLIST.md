@@ -1,0 +1,62 @@
+# Travel Shock 正式上線檢查清單
+
+狀態：準備中。正式發布須由業主核准。適用目標網域為 `https://www.travel-shock.win`。
+
+## 建置與搜尋驗收
+
+- [ ] 保存預覽及正式服務目前的部署版本 ID、Git SHA、可還原的建置產物、DNS／Worker 路由與 TLS 設定。記錄核准人與預定時段。
+- [ ] 安全預設為 `npm run build`，產物在 `out/`。預覽頁應含 `noindex, nofollow`，robots 允許爬蟲讀取 noindex，sitemap 不宣告任何網址。
+- [ ] 正式產物先在本機建置與比對。PowerShell 執行 `$env:TRAVEL_SHOCK_SEO='production'` 後執行 `npm run build`，完成後清除該變數 `Remove-Item Env:TRAVEL_SHOCK_SEO`。正式候選產物在 `out-production/`。預覽 Worker 的資產路徑仍指定 `out/`。
+- [ ] 在對應產物建置成功後，執行 `node scripts/verify-seo.mjs preview` 或 `node scripts/verify-seo.mjs production`。兩種模式請分開建置，避免同時共用 Next.js 中間檔。
+- [ ] 核對首頁、三種工具及隱私頁皆為 HTTP 200、有唯一標題與摘要、包含自身正式 HTTPS canonical，且列於正式 sitemap。robots 指向正式 sitemap，HTML 和回應標頭均可被索引。
+- [ ] 帶查詢參數的 `/result` 可直接開啟和重整，含 `noindex, follow` 且未進 sitemap。不存在的路徑回 404。驗證最終 URL 與 sitemap／canonical 的尾斜線規格一致，避免重複轉址。
+- [ ] 確認正式部署目標與測試 Worker 分開，且索引設定只在正式候選建置中啟用。正式切換後檢查預覽仍回傳 noindex，再經業主核准提交 sitemap 與檢查索引。
+
+## 待業主提供或核准的資料
+
+以下欄位整理於交接文件，僅將核准公開的資料填入正式政策。
+
+| 欄位 | 狀態 |
+| --- | --- |
+| 公開品牌與營運署名 | 3Y Digital Studio／Johnny.Y 已確認，品牌名稱不代表公司登記 |
+| 隱私與一般聯絡 | 3ydigitalstudio@gmail.com 已上稿；人工收件與回覆驗收仍待確認 |
+| 資料目的、類別與利用範圍 | 代管請求資料及使用者來信的處理目的與類別、利用地區、接收方及方式 |
+| 保留與刪除 | 代管資料及來信資料的實際保留期間、刪除方式與適用例外 |
+| 權利及選擇 | 隱私頁已說明可透過專用信箱提出相關請求；正式受理流程及選填資料說明待確認 |
+| 正式政策生效日 | 業主核准的發布日期 |
+
+- [ ] 審閱 [台灣個人資料保護法第 8 條](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021) 與實際營運流程，補齊正式政策後測試聯絡管道。
+- [ ] 導購連結旁顯示分潤揭露、使用 `rel="sponsored noopener noreferrer"`，核對商品與官方連結，不承諾售價或分潤。
+
+## KKday 追蹤啟用條件
+
+目前沿用現有連結。以下僅定義固定標籤，等平台資格及報表能力確認後才啟用。
+
+| 工具 | UD1 | UD2 |
+| --- | --- | --- |
+| 東京地鐵券計算器 | `TokyoSubway` | `Purchase` |
+| 國旅比較結果 | `TripBudget` | `Domestic` 或 `Overseas` |
+
+- [ ] 向 KKpartners 確認 CID `23850` 所列 Instagram／Threads 平台是否涵蓋正式網站。若要在測試網域驗證歸因，另外確認該網域資格。
+- [ ] 從官方產生器取得各版位的完整網址，對照 CID、兩個標籤與落地頁。標籤只放工具及版位代碼，使用英數字，且不帶行程、預算或裝置資訊。
+- [ ] 2026-12-03 後台點擊報表已查見 CID、期間與合計，未見 UD1／UD2 篩選。請 KKpartners 確認可用報表及匯出欄位；如果 Blogger 會放直接導購，另確認 Blogspot 網域資格。
+- [ ] 使用核准的測試來源做少量測試點擊，記錄時間、時區及標籤；在報表等候其資料更新後，核對點擊、訂單及結帳報表能否以 CID、日期與標籤查詢或匯出。不建立測試訂單。實際佣金歸因待合格真實訂單驗證。
+- [ ] 確認隱私揭露後才替換正式連結。若報表不能按標籤區分，保留原連結並先記錄缺口。回復追蹤時恢復原先官方連結。
+
+## 手機驗收
+
+- [ ] 在 iOS Safari 及 Android Chrome 分別驗證觸控、日期與時間選擇器、鍵盤、結果分享與目的地重新開啟、背頁、公式邊界及導購落地。
+- [ ] 若只做到桌面或行動模擬，記錄瀏覽器、寬度、輸入模式與通過項目。原生分享面板、系統日期／時間鍵盤及 WebKit 真實行為保留待實機驗證。
+
+## Blogger 改版
+
+- [x] 已驗證 Contempo Light 原始主題 XML，備份檔留在 Git 儲存庫外。
+- [ ] 一次性 Google Takeout 內容匯出已啟動；下載後核對完整性，並保存既有小工具配置。
+- [ ] 依 [Blogger 改版與內容計畫](BLOGGER_PLAN.md) 檢查新版，確認兩篇公開文章的原始永久連結仍有效、五類導覽和 Travel Shock 入口可用、里長紀錄無商業導購或廣告，再取得業主核准套用。
+
+## 回復方案
+
+- 觸發條件包括關鍵路由失敗、正式頁誤帶 noindex、預覽頁可索引、錯誤導購網址或結算異常。遇到問題先停止當次切換和 sitemap 提交，記錄時間、受影響 URL 及版本。
+- 若問題在新版程式，使用 Cloudflare Dashboard 的「Workers & Pages → 正式 Worker → Deployments」回復至上線前保存的部署版本，或以已驗證的上一份產物重新部署。先復查路由及新舊瀏覽器請求的資產相容性。初次切換若沒有正式 Worker 舊版本，按下一步恢復原服務路由。[Cloudflare 回復說明](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+- 若問題在網域路由或 DNS，正式核准的操作者按上線前紀錄恢復原路由、DNS 和既有服務目標。應用回復與 DNS 回復分開處理，完成後驗證 HTTPS、跳轉、路由、靜態資產與原站功能。
+- 以外部連線驗證首頁、工具、結果參數、404、robots、sitemap 及預覽 noindex，再更新交接紀錄。預覽誤被收錄時先恢復可爬取的 noindex，再依情況使用 Search Console 重新檢查或移除。詳見 [Google noindex 說明](https://developers.google.com/search/docs/crawling-indexing/block-indexing)。

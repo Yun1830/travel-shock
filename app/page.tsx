@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { canonical } from "./site-seo";
 import Link from "next/link";
+import { operator, reading } from "./brand";
 import { toolCategories } from "./tools/catalog";
 
 export const metadata: Metadata = {
   title: { absolute: "Travel Shock｜免費旅遊工具" },
   description: "比較東京地鐵票券、國旅與出國預算，以及海外刷卡和現金成本。",
-  alternates: { canonical: "/" },
+  alternates: canonical("/"),
 };
 
 export default function Home() {
@@ -40,6 +42,22 @@ export default function Home() {
           </section>
         ))}
       </div>
+      <section id="about" className="mt-8 scroll-mt-4 rounded-2xl border border-slate-700 p-5 sm:p-6">
+        <h2 className="text-2xl font-bold">關於 Travel Shock</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-slate-300">
+          Travel Shock 是 {operator.studio} 旗下的旅遊工具品牌，由 {operator.byline} 營運。工具提供交通票券、旅行預算與海外支付的比較，搭配「跨界旅人3Y的生活實驗室」記錄實際體驗。
+        </p>
+        <a href={operator.blog} className="inline-flex min-h-11 items-center text-sky-300 underline">閱讀跨界旅人3Y的部落格</a>
+        <h3 className="mt-4 text-lg font-semibold">部落格推薦閱讀</h3>
+        <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+          {reading.map(article => (
+            <li key={article.href} className="rounded-xl bg-slate-900 px-4 py-3">
+              <p className="text-sm text-slate-300">{article.category}</p>
+              <a href={article.href} className="inline-flex min-h-11 items-center text-sky-300 underline">{article.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
