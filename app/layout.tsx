@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { GoogleAnalytics } from '@next/third-parties/google';
 import "./globals.css";
 
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "國旅憤怒計算機 | Travel Shock Calculator",
   description: "一鍵算出你的國旅盤子指數。輸入預算，看看同樣的錢去日本能當多大的大爺。國旅 vs 出國殘酷比價。",
   metadataBase: new URL('https://www.travel-shock.win'), // 這裡換成你真正的網址
@@ -54,7 +54,7 @@ export default function RootLayout({
         </footer>
 
       </body>
-      <GoogleAnalytics gaId="G-D9ECRZW8PM" />
+      
     </html>
   );
 }
