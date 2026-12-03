@@ -1,0 +1,8 @@
+{
+  "name": "travel-shock-preview",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./out"
+  },
+  "workers_dev": true
+}
