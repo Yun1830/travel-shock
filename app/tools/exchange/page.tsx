@@ -1,16 +1,87 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
-export default function ExchangePage(){
- const [currency,setCurrency]=useState("JPY");
- const [values,setValues]=useState(["50000","0.215","0.213","1.5","3","500"]);
- const labels=["海外消費金額","現金匯率（每外幣單位折合台幣）","刷卡結算匯率（每外幣單位折合台幣）","海外手續費（%）","回饋率（%）","回饋上限（台幣，留空表示無上限）"];
- const nums=values.map(Number);
- const [amount,cashRate,cardRate,fee,reward,cap]=nums;
- const valid=values.slice(0,5).every(v=>v.trim()!=="")&&nums.every(v=>Number.isFinite(v)&&v>=0)&&cashRate>0&&cardRate>0&&reward<=100;
- const cash=amount*cashRate, base=amount*cardRate;
- const cashback=Math.min(base*reward/100,values[5].trim()===""?Infinity:cap);
- const card=base*(1+fee/100)-cashback;
- const fmt=(n:number)=>new Intl.NumberFormat("zh-TW",{style:"currency",currency:"TWD",maximumFractionDigits:2}).format(n);
- return <main className="mx-auto max-w-2xl p-5 py-12 space-y-6"><Link href="/" className="text-sky-300">← 國旅憤怒計算機</Link><p className="text-sky-300 text-sm">TRAVEL SHOCK · 測試版</p><h1 className="text-3xl font-bold">海外刷卡與現金比較器</h1><p className="text-slate-300">輸入實際匯率與信用卡條件，比較同一筆海外消費的台幣成本。</p><section className="rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4"><label className="block">幣別<select className="block w-full rounded bg-slate-800 p-3" value={currency} onChange={e=>{setCurrency(e.target.value);setValues(v=>[v[0],"","",...v.slice(3)]);}}>{["JPY","KRW","USD","EUR","HKD","THB","SGD","AUD","MYR","VND"].map(c=><option key={c}>{c}</option>)}</select></label>{labels.map((label,i)=><label key={label} className="block text-sm">{label}<input type="number" min="0" step="any" inputMode="decimal" className="mt-1 block w-full rounded bg-slate-800 p-3 text-white" value={values[i]} onChange={e=>setValues(v=>v.map((x,j)=>i===j?e.target.value:x))}/></label>)}</section>{valid?<section aria-live="polite" className="rounded-2xl border border-slate-700 p-5 space-y-3"><p>現金成本：{fmt(cash)}</p><p>刷卡手續費：{fmt(base*fee/100)}</p><p>預估回饋：{fmt(cashback)}</p><p>刷卡淨成本：{fmt(card)}</p><p className="text-xl font-bold text-emerald-300">{Math.abs(cash-card)<0.005?"兩者成本相同":(cash>card?"刷卡":"現金")+"較省 "+fmt(Math.abs(cash-card))}</p></section>:<p role="alert">請輸入有效的非負數值、正匯率及 0–100% 回饋率。</p>}<p className="text-sm text-slate-400">預設匯率僅為示例，非即時報價。回饋以未含手續費的刷卡本金計算；不含額外換匯費、動態貨幣轉換或活動資格限制。測試版不含導購連結。</p></main>
+
+const CURRENCIES = ["JPY", "KRW", "USD", "EUR", "HKD", "THB", "SGD", "AUD", "MYR", "VND"];
+const FIELDS = [
+  { key: "amount", label: "海外消費金額", initial: "50000" },
+  { key: "cashRate", label: "現金匯率（每外幣單位折合台幣）", initial: "0.215" },
+  { key: "cardRate", label: "刷卡結算匯率（每外幣單位折合台幣）", initial: "0.213" },
+  { key: "fee", label: "海外手續費（%）", initial: "1.5" },
+  { key: "reward", label: "回饋率（%）", initial: "3" },
+  { key: "cap", label: "回饋上限（台幣，留空表示無上限）", initial: "500" },
+];
+const money = new Intl.NumberFormat("zh-TW", {
+  style: "currency", currency: "TWD", maximumFractionDigits: 2,
+});
+
+export default function ExchangePage() {
+  const [currency, setCurrency] = useState("JPY");
+  const [values, setValues] = useState(() => FIELDS.map(field => field.initial));
+  const numbers = values.map(Number);
+  const [amount, cashRate, cardRate, fee, reward, cap] = numbers;
+  const cash = amount * cashRate;
+  const cardBase = amount * cardRate;
+  const feeCost = cardBase * (fee / 100);
+  const cashback = Math.min(cardBase * (reward / 100), values[5] === "" ? Infinity : cap);
+  const card = cardBase + feeCost - cashback;
+  const difference = Math.abs(cash - card);
+  const valid = values.slice(0, 5).every(value => value !== "")
+    && numbers.every(value => Number.isFinite(value) && value >= 0)
+    && cashRate > 0 && cardRate > 0 && reward <= 100
+    && [cash, card, feeCost, cashback, difference].every(Number.isFinite);
+
+  return (
+    <main className="mx-auto max-w-2xl space-y-5 px-4 py-6 sm:px-6 sm:py-10">
+      <Link href="/" className="inline-flex min-h-11 items-center text-sky-300">← 回國旅預算計算機</Link>
+      <h1 className="text-3xl font-bold">海外刷卡與現金比較器</h1>
+      <p className="text-slate-300">輸入匯率與信用卡條件，比較同一筆海外消費的台幣成本。</p>
+      <section aria-label="匯率與信用卡條件" className="space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-5">
+        <label className="block text-sm">
+          幣別
+          <select className="mt-1 block min-h-11 w-full rounded bg-slate-800 px-3 text-base" value={currency}
+            onChange={event => {
+              setCurrency(event.target.value);
+              setValues(previous => [previous[0], "", "", ...previous.slice(3)]);
+            }}>
+            {CURRENCIES.map(code => <option key={code}>{code}</option>)}
+          </select>
+        </label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {FIELDS.map((field, index) => (
+            <label key={field.key} className="min-w-0 text-sm">
+              {field.label}
+              <input type="number" min="0" max={field.key === "reward" ? 100 : undefined} step="any" inputMode="decimal"
+                className="mt-1 block min-h-11 w-full rounded bg-slate-800 px-3 text-base text-white"
+                value={values[index]}
+                onChange={event => setValues(previous => previous.map((value, position) => position === index ? event.target.value : value))} />
+            </label>
+          ))}
+        </div>
+      </section>
+      <section aria-live="polite" className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-5">
+        {valid ? (
+          <>
+            <dl className="space-y-2">
+              {[
+                { label: "現金成本", value: cash },
+                { label: "刷卡手續費", value: feeCost },
+                { label: "預估回饋", value: cashback },
+                { label: "刷卡淨成本", value: card },
+              ].map(({ label, value }) => (
+                <div key={label} className="flex flex-wrap justify-between gap-x-3">
+                  <dt>{label}</dt><dd className="min-w-0 break-all">{money.format(value)}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="break-words text-xl font-bold text-emerald-300">
+              {difference < 0.005 ? "兩者成本相同" : `${cash > card ? "刷卡" : "現金"}較省 ${money.format(difference)}`}
+            </p>
+          </>
+        ) : <p>請輸入有效的非負數值、正匯率及 0–100% 回饋率。</p>}
+      </section>
+      <p className="text-sm text-slate-400">預設匯率僅為示例，非即時報價。回饋以未含手續費的刷卡本金計算。請另外確認額外換匯費、動態貨幣轉換及活動資格。</p>
+    </main>
+  );
 }
