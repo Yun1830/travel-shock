@@ -6,10 +6,9 @@ import { ArrowLeft, Share2 } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { countWeekendNights, MAX_NIGHTS, MAX_TRAVELERS, parseTripDate, wholeNumber } from '../trip';
 
-// --- 設定你的分潤 ID ---
-const AFFILIATE_CONFIG = {
-  KKDAY_MSCID: '23850' ,
-};
+import AffiliateOffer, { verifiedPreviewOffer } from '../affiliate-offer';
+
+const tainanTicket = verifiedPreviewOffer(process.env.NEXT_PUBLIC_KKDAY_TAINAN_LINK, '21264');
 
 // --- 出發地機票價格對照表 ---
 const FLIGHT_PRICES: Record<string, Record<string, number>> = {
@@ -123,13 +122,11 @@ function ResultContent() {
       name: data.name, color: 'text-red-400',
       lodging: Math.round((domRoom * domRooms + domChild * children) * (nights + weekend * 0.5)),
       rooms: domRooms, ride: domRide, local: domLocal, meal: domMeal,
-      keyword: data.domesticSearch,
     },
     {
       name: data.abroadTarget, color: 'text-blue-400',
       lodging: Math.round((intlRoom * intlRooms + intlChild * children) * (nights + weekend * 0.2)),
       rooms: intlRooms, ride: intlRide, local: intlLocal, meal: intlMeal,
-      keyword: data.abroadSearch,
     },
   ].map(estimate => ({
     ...estimate,
@@ -223,20 +220,9 @@ function ResultContent() {
         <p className="w-full text-sm text-slate-300">分享連結包含行程日期、人數與自訂費用。</p>
       </div>
 
-      {process.env.NEXT_PUBLIC_TRAVEL_SHOCK_PREVIEW === "1" && <section className="space-y-3 rounded-2xl border border-slate-700 p-4 sm:p-6">
-        <h2 className="text-xl font-bold">查看景點與行程</h2>
-        <p className="text-sm text-slate-400">以下為 KKday 聯盟連結。透過連結完成符合條件的預訂，Travel Shock 可能獲得分潤。</p>
-        <div className="flex flex-wrap gap-3">
-          {estimates.map(estimate => (
-            <a key={estimate.name}
-              href={`https://www.kkday.com/zh-tw/product/productlist?${new URLSearchParams({ keyword: estimate.keyword.replaceAll('+', ' '), cid: AFFILIATE_CONFIG.KKDAY_MSCID })}`}
-              target="_blank" rel="sponsored noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-lg border border-slate-600 px-4 text-sky-300">
-              查 {estimate.name} 行程
-            </a>
-          ))}
-        </div>
-      </section>}
+      {dest === 'tainan' && tainanTicket && <AffiliateOffer title="台南十鼓文創園區門票" link={tainanTicket}>
+        景點門票不會自動計入試算。費用、場次與入場條件以商品頁為準。
+      </AffiliateOffer>}
     </div>
   );
 }

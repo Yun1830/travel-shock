@@ -1,0 +1,11 @@
+{
+  "name": "travel-shock-production",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./out-production",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import AffiliateOffer, { verifiedPreviewOffer } from "../../affiliate-offer";
+
+const japanEsim = verifiedPreviewOffer(process.env.NEXT_PUBLIC_KKDAY_JAPAN_ESIM_LINK, "574620");
 
 const CURRENCIES = ["JPY", "KRW", "USD", "EUR", "HKD", "THB", "SGD", "AUD", "MYR", "VND"];
 const FIELDS = [
@@ -82,6 +85,9 @@ export default function ExchangePage() {
         ) : <p>請輸入有效的非負數值、正匯率及 0–100% 回饋率。</p>}
       </section>
       <p className="text-sm text-slate-400">預設匯率僅為示例，非即時報價。回饋以未含手續費的刷卡本金計算。請另外確認額外換匯費、動態貨幣轉換及活動資格。</p>
+      {currency === "JPY" && japanEsim && <AffiliateOffer title="日本 eSIM" link={japanEsim}>
+        出發前請確認手機支援 eSIM。方案與費用以商品頁為準，費用不會自動計入試算。
+      </AffiliateOffer>}
     </main>
   );
 }
