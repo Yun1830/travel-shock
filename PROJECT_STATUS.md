@@ -131,9 +131,16 @@
 - Cloudflare 開發分支的 Workers Builds 已成功，測試版核對東京地鐵券 CID `23850` 與揭露。獨立 release 分支的自動分支預覽因現有專案未啟用 Workers Previews 而停止，未影響指定開發分支的固定測試站。
 - 正式政策於本日上線生效。Search Console 的 Domain property／TXT 驗證及 sitemap 提交仍待營運 Google 帳戶操作；正式 XML 已驗證。首發新增成本 NT$0。
 
+## Search Console、KKday 與東京地鐵攻略（2026-12-04）
+
+- 營運 Google 帳戶已透過手動 DNS 驗證取得 `travel-shock.win` 網域資源擁有權。Cloudflare 只新增一筆根網域 Google TXT，TTL Auto。初次驗證查不到 TXT，重試成功。
+- Search Console 明確確認已提交 `https://www.travel-shock.win/sitemap.xml`。報表詳情仍顯示「無法讀取 Sitemap」、探索 0 頁。Chrome 直接開啟同一公開 HTTPS XML 成功，內容有首頁、三個工具及隱私共五條。待重查 Google 擷取狀態，收錄尚未確認。
+- KKpartners 已到既有帳戶登入頁，待業主登入。兩個版位與目標為台南結果頁十鼓 21264（`TripBudget`／`Domestic`）、日圓刷卡試算下方日本 eSIM 574620（`Exchange`／`JapanEsim`）。待用 CID 23850 取得官方原始網址後核對商品、標籤和分潤揭露並測試預覽。正式導購待授權，未建立測試訂單。
+- 已交付 Johnny.Y 署名的繁中東京地鐵券完整草稿與 SEO 欄位，另存於本次工作輸出。已比對 Metro 及都營官方票價、效期和適用區間。Blogger 未寫入或發布。新增支出 NT$0。實機測試由業主進行。
+
 ## 下一步（依序）
 
-1. 以營運帳戶完成 Search Console 網域驗證及 sitemap 提交，補 iOS／Android 實機驗收。
+1. 重查 Search Console 的 sitemap 擷取狀態；業主補 iOS／Android 實機驗收。
 2. 第二台 Windows 筆電已通過開發環境驗收。手機 GitHub 讀取與受限營運 Drive 資料夾仍待確認。
 3. 依 TASKS 補齊兩條 KKday 官方專屬連結、測試版驗收與報表，另行處理 GA4、Blogger 與 Takeout。
 
