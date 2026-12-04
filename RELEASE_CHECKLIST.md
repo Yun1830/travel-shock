@@ -1,11 +1,11 @@
 # Travel Shock 正式上線檢查清單
 
-狀態：第六階段本機候選已驗收。業主已授權通過驗收後切換 `https://www.travel-shock.win`。
+狀態：第六階段免費工具已於 2026-12-04 上線。驗收證據與實機、導購及 Search Console 待辦見 PROJECT_STATUS。
 
 ## 第六階段操作紀錄（2026-12-04）
 
 - 已確認營運信箱可收件，政策於正式新版上線日生效，客服信件原則上結案後保留 180 天。第五階段的待確認欄位為歷史記錄。
-- 正式上傳用 `wrangler.production.jsonc`，目標 `travel-shock-production`，資產來源 `out-production/`，停用 workers.dev 與版本預覽網址。先建置及驗證，再使用此設定部署。正式網域綁定獨立執行，切換前重新核對 DNS 快照及 Worker 版本。若現有 CNAME 衝突，依 Cloudflare Custom Domains 手順處理，必要時依快照還原。apex 仍使用舊服務。
+- 正式上傳用 `wrangler.production.jsonc`，目標 `travel-shock-production`，資產來源 `out-production/`，停用 workers.dev 與版本預覽網址。先建置及驗證，再使用此設定部署。首次上傳與正式網域綁定分開執行。Cloudflare 回報 CNAME 衝突後，已確認原紀錄並保存回復快照，只移除該筆舊 www CNAME，接著綁定正式 Worker。現行設定已記錄自訂網域。apex DNS 保留，Vercel 仍以 HTTP 307 導向 www。
 - Search Console 先確認營運帳戶是否已有 `travel-shock.win` Domain property。若需驗證，在該帳戶開啟資源取得 Google 指定 TXT，以根網域為名稱寫入 DNS 並執行 Verify。待新版穩定後提交 `https://www.travel-shock.win/sitemap.xml`。
 
 ### 第六階段 KKday 版位
@@ -37,6 +37,13 @@
 - 可在首發後辦理：授權 Google Search Console 的 TXT 驗證與 Sitemap 提交；另核准 GA4 隱私及同意流程後再啟用。
 - 可在首發後辦理：取得 KKpartners 對 `www.travel-shock.win` 的書面／後台資格確認並驗證 UD1／UD2。CID 23850 的 Approved 記錄目前顯示 Instagram／Threads，無法證明網站投放。正式建置停用分潤區塊，不影響免費工具；未通知 KKday 或啟用新追蹤。
 - Blogger 保留原版，兩篇公開文章永久連結仍在，改版和 Google Takeout 都不列入免費工具切換條件。任何付費需另行核准。
+
+### 第六階段外部驗收結果
+
+- [x] 2026-12-04 正式 Worker 版本 `9604136d-bfae-4d45-aa62-ccc6bff03ca9` 已綁定 `www.travel-shock.win`。核對正式 HTTPS、索引設定、五條 canonical 與 sitemap、結果頁 noindex、404、資產、隱私與預覽 noindex。
+- [x] 正式頁及公開預覽的 Chrome 390／1440 CSS px 驗收通過。正式免費首發未啟用導購或 GA4。
+- [ ] iOS Safari／Android Chrome 原生控制項及分享待實機查核。
+- [ ] Google 帳戶內完成 Domain property 驗證及 sitemap 提交。
 
 ## 建置與搜尋驗收
 

@@ -3,6 +3,9 @@
   "compatibility_date": "2026-12-03",
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "www.travel-shock.win", "zone_name": "travel-shock.win", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./out-production",
     "html_handling": "auto-trailing-slash",

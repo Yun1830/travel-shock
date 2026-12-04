@@ -123,11 +123,19 @@
 - Windows 靜態匯出原會讓部分 Next.js 導覽資產回傳 404。建置現在補齊瀏覽器請求的點分隔檔名。Lint、兩種靜態建置與 SEO、Wrangler 本機路由、Chrome 390／1440 CSS px 導覽與三個工具交互都通過。預覽有正確東京連結，正式候選沒有導購連結。手機實機、KKday 報表歸因及正式網域切換後驗收仍待完成。
 - Search Console 已備妥 Domain property、DNS TXT 及正式 sitemap 步驟。目前 apex 沒有 Google 驗證 TXT。此階段準備工作新增支出 NT$0，沒有測試訂單或已核對的佣金。
 
+### 正式切換及外部查核（2026-12-04）
+
+- `www.travel-shock.win` 已切至 Cloudflare `travel-shock-production`。正式資產對應 Git `515f8ec`、Worker 版本 `9604136d-bfae-4d45-aa62-ccc6bff03ca9`。Worker 已綁定正式自訂網域與憑證，未使用 workers.dev 或版本公開預覽。Vercel 及 apex DNS 保留，apex 仍由 Vercel 回應 HTTP 307 並轉到 `www`。原 `www` CNAME 的回復資料保存在 Git 外。
+- 外部 HTTPS 查核通過。首頁、三項工具、隱私、帶參數結果、robots、sitemap、代表資產回傳 200，未知路徑回 404。五個索引頁 canonical 正確並列於 sitemap，結果頁保持 noindex 且未列入 sitemap。正式頁無 GA 或聯盟導購，預覽仍為 noindex。
+- 公開預覽與正式網域以 Chrome 390／1440 CSS px 重跑首頁至國旅結果、重整、刷卡回饋邊界、東京地鐵示例及聯絡連結。Cloudflare Speed Brain 的瀏覽器投機預取被 Worker 拒絕，回傳帶 `cf-speculation-refused` 的 503；正常導覽與資產請求通過。iOS Safari／Android Chrome 實機及原生分享待補驗。
+- Cloudflare 開發分支的 Workers Builds 已成功，測試版核對東京地鐵券 CID `23850` 與揭露。獨立 release 分支的自動分支預覽因現有專案未啟用 Workers Previews 而停止，未影響指定開發分支的固定測試站。
+- 正式政策於本日上線生效。Search Console 的 Domain property／TXT 驗證及 sitemap 提交仍待營運 Google 帳戶操作；正式 XML 已驗證。首發新增成本 NT$0。
+
 ## 下一步（依序）
 
-1. 正式免費工具按 RELEASE_CHECKLIST 完成 Wrangler 上傳、切換及外部驗收。
+1. 以營運帳戶完成 Search Console 網域驗證及 sitemap 提交，補 iOS／Android 實機驗收。
 2. 第二台 Windows 筆電已通過開發環境驗收。手機 GitHub 讀取與受限營運 Drive 資料夾仍待確認。
-3. 首發後依 TASKS 安排 KKday 資格、GA4、Blogger 主題及 Takeout。
+3. 依 TASKS 補齊兩條 KKday 官方專屬連結、測試版驗收與報表，另行處理 GA4、Blogger 與 Takeout。
 
 ## 權限界線
 可在開發分支開發、測試、提交。不得修改 main、刪除備份、切換 DNS/正式網域、停用 Vercel、公開正式商業版本、購買或升級服務，除非業主明確批准。不得提交密鑰。若與 ChatGPT 交替工作，每次先拉取最新分支並更新本文件。
