@@ -10,8 +10,8 @@
 | P1 | 手機實機 | 待驗 | iOS Safari／Android Chrome 驗分享、鍵盤及時間選擇器；既有 Chromium 模擬結果見交接文件 |
 | P1 | 異機接手 | 第二台 Windows 筆電本機驗收通過 | 驗收紀錄見 PROJECT_STATUS；待確認手機能讀取 GitHub |
 | P1 | 私人備份移轉 | 規劃完成 | 由營運帳戶建立受限 Drive 目錄並上傳已驗證的原始佈景 XML；日後補 Takeout ZIP |
-| P2 | Search Console | 正式 sitemap 已驗證 | 營運 Google 帳戶取得 Domain property 驗證 TXT，驗證後提交 sitemap |
-| P2 | KKday | 東京連結本機預覽通過 | 台南與 eSIM 待官方產生連結；正式啟用另驗 CID、版位及報表 |
+| P2 | Search Console | 網域驗證與 sitemap 提交成功；Google 報表仍無法讀取 | 重查 sitemap 擷取與探索狀態 |
+| P2 | KKday | 東京連結本機預覽通過 | 待業主登入 KKpartners，產生台南與 eSIM 官方連結並驗證預覽；正式啟用待授權 |
 | P2 | GA4 | 正式候選停用 | 待核准分析用途、隱私與同意設定 |
 | P2 | Blogger 改版 | 保留原版 | 主題上傳被拒；延後在隔離環境排查，原備份繼續保留 |
 
