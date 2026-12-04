@@ -139,11 +139,17 @@
 - 本機元件渲染查核通過：台南與日圓顯示正確連結、可見分潤揭露及 `sponsored noopener noreferrer`；其他目的地、美元與正式模式不顯示相關版位。Vercel 分支建置通過，但預覽需登入。Windows 靜態匯出重試遇目錄寫入 EPERM；公開 Cloudflare 預覽仍未顯示新連結，Worker 管理頁顯示目前帳戶無權存取，待確認新版本建置與瀏覽器回歸。正式導購待授權，未建單、未驗證佣金歸因，新增費用 NT$0。
 - 已交付 Johnny.Y 署名的繁中東京地鐵券完整草稿與 SEO 欄位，另存於本次工作輸出。已比對 Metro 及都營官方票價、效期和適用區間。Blogger 未寫入或發布。新增支出 NT$0。實機測試由業主進行。
 
+## 正式站啟用 KKday 導購（2026-12-04）
+
+- 業主已授權。以 `TRAVEL_SHOCK_SEO=production` 搭配 `TRAVEL_SHOCK_KKDAY=1` 建置提交 `33daf6b` 的正式資產。本機為避開 Windows 平行寫入錯誤，建置時僅將 Next.js 的 worker 數設為 1。正式產物共 77 個檔案，通過 TypeScript、SEO 產物檢查及 Chrome 兩個新版位回歸。
+- 透過 Cloudflare Dashboard 部署到既有 `travel-shock-production`，新版本 `4ef09578`，流量 100%、狀態 Ready。回復版本 `9604136d`。正式自訂網域維持 `www.travel-shock.win`。
+- 正式站以 Chrome 核對東京地鐵券、台南十鼓及日本 eSIM 的官方完整網址、CID 23850、已指定的 UD 標籤、`sponsored noopener noreferrer` 及按鈕下方短版揭露。eSIM 切到美元隱藏、切回日圓恢復，礁溪結果無十鼓版位。首頁、國旅工具、隱私、robots、sitemap 與 404 頁也已複查。未下單，佣金歸因待驗，新增支出 NT$0。
+
 ## 下一步（依序）
 
 1. 重查 Search Console 的 sitemap 擷取狀態；業主補 iOS／Android 實機驗收。
 2. 第二台 Windows 筆電已通過開發環境驗收。手機 GitHub 讀取與受限營運 Drive 資料夾仍待確認。
-3. 依 TASKS 完成 KKday 公開測試版驗收與報表核對，另行處理 GA4、Blogger 與 Takeout。
+3. 依 TASKS 追蹤正式 KKday 報表，補公開預覽環境回歸，另行處理 GA4、Blogger 與 Takeout。
 
 ## 權限界線
 可在開發分支開發、測試、提交。不得修改 main、刪除備份、切換 DNS/正式網域、停用 Vercel、公開正式商業版本、購買或升級服務，除非業主明確批准。不得提交密鑰。若與 ChatGPT 交替工作，每次先拉取最新分支並更新本文件。
