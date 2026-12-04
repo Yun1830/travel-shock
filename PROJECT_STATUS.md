@@ -109,6 +109,12 @@
 - Next.js 開發伺服器啟動時會附加框架規則至 `AGENTS.md`。已核對並移除本次自動產生的段落，保留專案原始內容。手機 GitHub 讀取、iOS／Android 實機及其他工具完整互動回歸另待驗收。
 - 驗收文件置於獨立交接分支 `handoff/windows-laptop-20261204`，以避免觸發目前的 Cloudflare 公開預覽自動部署。桌機尚未提交的工作由原裝置保留。
 
+### GitHub CLI 登入保存複驗（2026-12-04）
+
+- `GH_CONFIG_DIR` 未設定；`APPDATA` 與 `USERPROFILE` 都是有效的現有目錄。原本缺少預設的 `%APPDATA%\GitHub CLI`，已用目前使用者權限建立並通過寫入測試。沿用上層資料夾權限，不需管理員權限或調整安全政策。
+- 業主完成新的裝置驗證。另開 PowerShell 程序執行 `gh auth status --hostname github.com`，確認 `Yun1830` 仍為有效登入，憑證由 Windows 認證管理員保存，設定檔未發現明文 Token 欄位。
+- 以本機 `gh repo view` 確認可存取 `Yun1830/travel-shock`，帳戶的儲存庫權限為 `ADMIN`。本次只更新獨立交接分支的驗收紀錄。
+
 ## 下一步（依序）
 
 1. 業主確認隱私政策、營運信箱和正式切換權限／時段；正式發布按 RELEASE_CHECKLIST 執行。
