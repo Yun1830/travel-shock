@@ -1,11 +1,11 @@
 export function verifiedPreviewOffer(link: string | undefined, productId: string) {
-  if (process.env.NEXT_PUBLIC_TRAVEL_SHOCK_PREVIEW !== "1" || !link) return null;
+  if (process.env.NEXT_PUBLIC_KKDAY_ENABLED !== "1" || !link) return null;
 
   const url = URL.parse(link);
   if (!url || url.origin !== "https://www.kkday.com" || url.username || url.password ||
       !new RegExp(`^/zh-tw/product/${productId}(?:-[a-z0-9-]+)?/?$`, "i").test(url.pathname) ||
       url.searchParams.getAll("cid").length !== 1 || url.searchParams.get("cid") !== "23850") {
-    throw new Error(`Invalid KKday preview link for product ${productId}`);
+    throw new Error(`Invalid KKday affiliate link for product ${productId}`);
   }
   return link;
 }
