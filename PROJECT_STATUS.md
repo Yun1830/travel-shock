@@ -135,14 +135,15 @@
 
 - 營運 Google 帳戶已透過手動 DNS 驗證取得 `travel-shock.win` 網域資源擁有權。Cloudflare 只新增一筆根網域 Google TXT，TTL Auto。初次驗證查不到 TXT，重試成功。
 - Search Console 明確確認已提交 `https://www.travel-shock.win/sitemap.xml`。報表詳情仍顯示「無法讀取 Sitemap」、探索 0 頁。Chrome 直接開啟同一公開 HTTPS XML 成功，內容有首頁、三個工具及隱私共五條。待重查 Google 擷取狀態，收錄尚未確認。
-- KKpartners 已到既有帳戶登入頁，待業主登入。兩個版位與目標為台南結果頁十鼓 21264（`TripBudget`／`Domestic`）、日圓刷卡試算下方日本 eSIM 574620（`Exchange`／`JapanEsim`）。待用 CID 23850 取得官方原始網址後核對商品、標籤和分潤揭露並測試預覽。正式導購待授權，未建立測試訂單。
+- 業主登入後，在 KKpartners「推廣工具 → 專屬連結」使用 `www.travel-shock.win-23850` 產生兩條官方網址，已核對 KKday 商品頁、CID、UD1／UD2。兩個版位為台南結果頁十鼓 21264（`TripBudget`／`Domestic`）與日圓刷卡試算下方日本 eSIM 574620（`Exchange`／`JapanEsim`），連結見 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)。提交 `6f550a0` 把官方原始網址設為預覽建置預設值，正式建置一律關閉。
+- 本機元件渲染查核通過：台南與日圓顯示正確連結、可見分潤揭露及 `sponsored noopener noreferrer`；其他目的地、美元與正式模式不顯示相關版位。Vercel 分支建置通過，但預覽需登入。Windows 靜態匯出重試遇目錄寫入 EPERM；公開 Cloudflare 預覽仍未顯示新連結，Worker 管理頁顯示目前帳戶無權存取，待確認新版本建置與瀏覽器回歸。正式導購待授權，未建單、未驗證佣金歸因，新增費用 NT$0。
 - 已交付 Johnny.Y 署名的繁中東京地鐵券完整草稿與 SEO 欄位，另存於本次工作輸出。已比對 Metro 及都營官方票價、效期和適用區間。Blogger 未寫入或發布。新增支出 NT$0。實機測試由業主進行。
 
 ## 下一步（依序）
 
 1. 重查 Search Console 的 sitemap 擷取狀態；業主補 iOS／Android 實機驗收。
 2. 第二台 Windows 筆電已通過開發環境驗收。手機 GitHub 讀取與受限營運 Drive 資料夾仍待確認。
-3. 依 TASKS 補齊兩條 KKday 官方專屬連結、測試版驗收與報表，另行處理 GA4、Blogger 與 Takeout。
+3. 依 TASKS 完成 KKday 公開測試版驗收與報表核對，另行處理 GA4、Blogger 與 Takeout。
 
 ## 權限界線
 可在開發分支開發、測試、提交。不得修改 main、刪除備份、切換 DNS/正式網域、停用 Vercel、公開正式商業版本、購買或升級服務，除非業主明確批准。不得提交密鑰。若與 ChatGPT 交替工作，每次先拉取最新分支並更新本文件。
