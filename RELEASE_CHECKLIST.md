@@ -13,8 +13,8 @@
 | 工具與版位 | 官方商品 | CID 與追蹤 |
 | --- | --- | --- |
 | 東京地鐵券計算器，試算下方 | [東京地鐵 24／48／72 小時券（5989）](https://www.kkday.com/zh-tw/product/5989-24-48-72-hr-tokyo-subway-ticket-japan) | 先前官方產生的 CID 23850 網址已在本機預覽驗證。現有網址無 UD 標籤。後續可用 `TokyoSubway`／`Purchase` |
-| 國旅比較結果，台南目的地試算下方 | [台南十鼓文創園區門票（21264）](https://www.kkday.com/zh-tw/product/21264) | 待取得 CID 23850 官方完整網址，預覽建置輸入 `NEXT_PUBLIC_KKDAY_TAINAN_LINK`。預定 `TripBudget`／`Domestic` |
-| 海外刷卡比較器，JPY 試算下方 | [日本 eSIM（574620）](https://www.kkday.com/zh-tw/product/574620) | 待取得 CID 23850 官方完整網址，預覽建置輸入 `NEXT_PUBLIC_KKDAY_JAPAN_ESIM_LINK`。預定 `Exchange`／`JapanEsim` |
+| 國旅比較結果，台南目的地試算下方 | [台南十鼓文創園區門票（21264）](https://www.kkday.com/zh-tw/product/21264?cid=23850&ud1=TripBudget&ud2=Domestic) | KKpartners 官方產生。CID 23850，`TripBudget`／`Domestic`。預覽建置預設值 `NEXT_PUBLIC_KKDAY_TAINAN_LINK` |
+| 海外刷卡比較器，JPY 試算下方 | [日本 eSIM（574620）](https://www.kkday.com/zh-tw/product/574620?cid=23850&ud1=Exchange&ud2=JapanEsim) | KKpartners 官方產生。CID 23850，`Exchange`／`JapanEsim`。預覽建置預設值 `NEXT_PUBLIC_KKDAY_JAPAN_ESIM_LINK` |
 
 - CID 及四種平台由業主確認。表內商品頁為查核來源。從 KKpartners 專屬連結工具取得完整網址後才填入建置，不自行拼接追蹤參數。測試核對商品、CID、可見揭露、`sponsored noopener noreferrer` 及無行程資料；實際報表維度仍待驗。正式首發不掛導購連結。
 
