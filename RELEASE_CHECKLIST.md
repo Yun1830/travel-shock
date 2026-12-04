@@ -10,6 +10,8 @@
 
 ### 第六階段 KKday 版位
 
+2026-12-04 業主核准正式啟用以下三個版位。正式建置加入 `TRAVEL_SHOCK_KKDAY=1`；發布到既有正式 Worker，版本 `4ef09578`，可回復 `9604136d`。完整正式驗收見 PROJECT_STATUS。
+
 | 工具與版位 | 官方商品 | CID 與追蹤 |
 | --- | --- | --- |
 | 東京地鐵券計算器，試算下方 | [東京地鐵 24／48／72 小時券（5989）](https://www.kkday.com/zh-tw/product/5989-24-48-72-hr-tokyo-subway-ticket-japan) | 先前官方產生的 CID 23850 網址已在本機預覽驗證。現有網址無 UD 標籤。後續可用 `TokyoSubway`／`Purchase` |
