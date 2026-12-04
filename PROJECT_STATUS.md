@@ -100,10 +100,19 @@
 - 本次只更新文件，保留 RELEASE_CHECKLIST 和 BLOGGER_PLAN。基準為第五階段 `903aeff`；正式免費工具候選的既有測試證據保留。新筆電安裝與 Drive 建資料夾／搬檔尚未執行。
 - 正式發佈仍須業主確認隱私生效日、保留與刪除方式、營運信箱受理及 Cloudflare 權限與切換窗口。Blogger 改版、KKday、GA4 與 Takeout 可留待首發後。
 
+## 第二台 Windows 筆電接手驗收（2026-12-04）
+
+- 乾淨 clone 並以 fast-forward 規則同步 `preview/3y-travel-tools`，受測提交為 `a3eb110`，與交接基準一致。Git 2.56.0.windows.4、Node.js 24.13.0（24 LTS）、npm 11.6.2 可執行。經業主同意安裝官方 GitHub CLI 2.106.1 可攜版，下載檔 SHA-256 與官方發行資訊一致。
+- `npm ci` 安裝成功，稽核回報 0 項已知漏洞。`npm run lint`、`npm run build` 及 `node scripts/verify-seo.mjs preview` 通過。
+- `npm run dev -- --webpack --hostname 127.0.0.1 --port 3000` 啟動成功。首頁、三個工具、隱私及帶參數的結果頁 HTTP 200，未知路徑 HTTP 404。Windows Chrome 驗證首頁進入國旅工具、送出台南及日期、結果頁還原與重新整理，未收到頁面 JavaScript 例外。
+- GitHub 連線帳戶及儲存庫讀取已確認。兩次 GitHub CLI 裝置驗證均在 GitHub 核准，本機 Windows 執行環境拒絕建立 GitHub CLI 設定目錄，因此 CLI 登入未能持久化。本次文件透過已登入的 GitHub 連線同步。
+- Next.js 開發伺服器啟動時會附加框架規則至 `AGENTS.md`。已核對並移除本次自動產生的段落，保留專案原始內容。手機 GitHub 讀取、iOS／Android 實機及其他工具完整互動回歸另待驗收。
+- 驗收文件置於獨立交接分支 `handoff/windows-laptop-20261204`，以避免觸發目前的 Cloudflare 公開預覽自動部署。桌機尚未提交的工作由原裝置保留。
+
 ## 下一步（依序）
 
 1. 業主確認隱私政策、營運信箱和正式切換權限／時段；正式發布按 RELEASE_CHECKLIST 執行。
-2. 按 SETUP 在另一台筆電驗證接手，建立受限營運 Drive 資料夾。
+2. 第二台 Windows 筆電已通過開發環境驗收。手機 GitHub 讀取與受限營運 Drive 資料夾仍待確認。
 3. 首發後依 TASKS 安排 KKday 資格、GA4、Blogger 主題及 Takeout。
 
 ## 權限界線
