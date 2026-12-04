@@ -4,7 +4,7 @@
 
 3Y Digital Studio 為母品牌，Travel Shock 由 Johnny.Y 營運，對外使用 `3ydigitalstudio@gmail.com`。免費工具首發提供國旅預算、海外刷卡比較與東京地鐵券回本試算。每月新增營運預算 NT$1,000，長期收入目標每月 NT$30,000；這是規劃目標，所有付費仍需另行批准。
 
-首發以工具可用、搜尋頁面與導覽穩定為主。正式上線後優先看 Search Console 的曝光、搜尋點擊與索引狀況，再依核准範圍評估 GA4。等 KKday 確認網站資格及報表粒度後，再區分追蹤點擊、有效訂單與實際佣金。Blogger 維持舊版，內容計畫見 [BLOGGER_PLAN.md](BLOGGER_PLAN.md)；里長紀錄與私人導購分離。
+首發以工具可用、搜尋頁面與導覽穩定為主。正式上線後優先看 Search Console 的曝光、搜尋點擊與索引狀況，再依核准範圍評估 GA4。業主已確認 KKpartners CID 23850 與四項平台資料。待官方專屬連結及報表驗收後，再區分追蹤點擊、有效訂單與實際佣金。Blogger 維持舊版，內容計畫見 [BLOGGER_PLAN.md](BLOGGER_PLAN.md)；里長紀錄與私人導購分離。
 
 ## 跨裝置的資料位置
 

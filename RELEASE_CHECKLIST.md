@@ -1,6 +1,22 @@
 # Travel Shock 正式上線檢查清單
 
-狀態：準備中。正式發布須由業主核准。適用目標網域為 `https://www.travel-shock.win`。
+狀態：第六階段本機候選已驗收。業主已授權通過驗收後切換 `https://www.travel-shock.win`。
+
+## 第六階段操作紀錄（2026-12-04）
+
+- 已確認營運信箱可收件，政策於正式新版上線日生效，客服信件原則上結案後保留 180 天。第五階段的待確認欄位為歷史記錄。
+- 正式上傳用 `wrangler.production.jsonc`，目標 `travel-shock-production`，資產來源 `out-production/`，停用 workers.dev 與版本預覽網址。先建置及驗證，再使用此設定部署。正式網域綁定獨立執行，切換前重新核對 DNS 快照及 Worker 版本。若現有 CNAME 衝突，依 Cloudflare Custom Domains 手順處理，必要時依快照還原。apex 仍使用舊服務。
+- Search Console 先確認營運帳戶是否已有 `travel-shock.win` Domain property。若需驗證，在該帳戶開啟資源取得 Google 指定 TXT，以根網域為名稱寫入 DNS 並執行 Verify。待新版穩定後提交 `https://www.travel-shock.win/sitemap.xml`。
+
+### 第六階段 KKday 版位
+
+| 工具與版位 | 官方商品 | CID 與追蹤 |
+| --- | --- | --- |
+| 東京地鐵券計算器，試算下方 | [東京地鐵 24／48／72 小時券（5989）](https://www.kkday.com/zh-tw/product/5989-24-48-72-hr-tokyo-subway-ticket-japan) | 先前官方產生的 CID 23850 網址已在本機預覽驗證。現有網址無 UD 標籤。後續可用 `TokyoSubway`／`Purchase` |
+| 國旅比較結果，台南目的地試算下方 | [台南十鼓文創園區門票（21264）](https://www.kkday.com/zh-tw/product/21264) | 待取得 CID 23850 官方完整網址，預覽建置輸入 `NEXT_PUBLIC_KKDAY_TAINAN_LINK`。預定 `TripBudget`／`Domestic` |
+| 海外刷卡比較器，JPY 試算下方 | [日本 eSIM（574620）](https://www.kkday.com/zh-tw/product/574620) | 待取得 CID 23850 官方完整網址，預覽建置輸入 `NEXT_PUBLIC_KKDAY_JAPAN_ESIM_LINK`。預定 `Exchange`／`JapanEsim` |
+
+- CID 及四種平台由業主確認。表內商品頁為查核來源。從 KKpartners 專屬連結工具取得完整網址後才填入建置，不自行拼接追蹤參數。測試核對商品、CID、可見揭露、`sponsored noopener noreferrer` 及無行程資料；實際報表維度仍待驗。正式首發不掛導購連結。
 
 ## 第五階段：免費工具首發與切換手順（2026-12-04）
 

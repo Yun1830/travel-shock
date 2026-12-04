@@ -115,9 +115,17 @@
 - 業主完成新的裝置驗證。另開 PowerShell 程序執行 `gh auth status --hostname github.com`，確認 `Yun1830` 仍為有效登入，憑證由 Windows 認證管理員保存，設定檔未發現明文 Token 欄位。
 - 以本機 `gh repo view` 確認可存取 `Yun1830/travel-shock`，帳戶的儲存庫權限為 `ADMIN`。本次只更新獨立交接分支的驗收紀錄。
 
+## 第六階段：正式上線與變現準備（2026-12-04）
+
+- 業主確認營運信箱可收件、政策在正式新版上線日起生效，客服信件原則上結案後保留 180 天。業主授權驗收通過後切換 `www`，並確認 CID `23850` 及 Instagram、Threads、獨立網站、Blogger 平台資料已補齊。
+- 已將筆電交接提交 `cb4181d` 整合至第六階段。檢查可見 Codex 工作階段及 Cloudflare Worker 清單，未發現其他正式部署。正式 `www` 與 apex 仍可開啟舊站，已在 Git 外保存 Cloudflare DNS、路由及 TLS 回復資料。
+- 候選程式 `018d487` 已完成隱私權利、180 天保留與聯盟揭露，正式首發維持免費工具。預覽保留由官方產生的東京地鐵券連結並驗證 CID；台南十鼓及日本 eSIM 已準備版位，等待營運帳戶產生的兩條專屬網址。商品及標籤見 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)。
+- Windows 靜態匯出原會讓部分 Next.js 導覽資產回傳 404。建置現在補齊瀏覽器請求的點分隔檔名。Lint、兩種靜態建置與 SEO、Wrangler 本機路由、Chrome 390／1440 CSS px 導覽與三個工具交互都通過。預覽有正確東京連結，正式候選沒有導購連結。手機實機、KKday 報表歸因及正式網域切換後驗收仍待完成。
+- Search Console 已備妥 Domain property、DNS TXT 及正式 sitemap 步驟。目前 apex 沒有 Google 驗證 TXT。此階段準備工作新增支出 NT$0，沒有測試訂單或已核對的佣金。
+
 ## 下一步（依序）
 
-1. 業主確認隱私政策、營運信箱和正式切換權限／時段；正式發布按 RELEASE_CHECKLIST 執行。
+1. 正式免費工具按 RELEASE_CHECKLIST 完成 Wrangler 上傳、切換及外部驗收。
 2. 第二台 Windows 筆電已通過開發環境驗收。手機 GitHub 讀取與受限營運 Drive 資料夾仍待確認。
 3. 首發後依 TASKS 安排 KKday 資格、GA4、Blogger 主題及 Takeout。
 
